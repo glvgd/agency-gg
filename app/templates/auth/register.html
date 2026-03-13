@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+    <style>
+        .wrapper {
+            height: 100vh;
+        }
+
+        section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 0;
+
+            form {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                position: relative;
+                width: 600px;
+                height: 700px;
+                gap: 25px;
+                background-color: #ffffff;
+                box-shadow: 0 0 0 0.5px rgb(71, 71, 71);
+                padding: 50px;
+                border-radius: 10px;
+
+                span,
+                ul {
+                    
+                }
+
+                p {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 5px;
+
+                    input[type='text'],
+                    input[type='email'],
+                    input[type='password'] {
+                        padding: 5px;
+                        width: 300px;
+                        height: 35px;
+                        border: none;
+                        border-radius: 5px;
+                        border: 1px solid #111b31;
+                        background-color: transparent;
+                        font-family: MontserratSemiBold;
+                    }
+                }
+            }
+
+            button {
+                color: white;
+                background-color: transparent;
+                background-color: #1A2B4C;
+                border: none;
+                border-radius: 5px;
+                font-family: MontserratSemiBold;
+                height: 40px;
+                width: 300px;
+                transition: all 0.1s;
+            }
+
+            button:hover {
+                cursor: pointer;
+                background-color: #111b31;
+                color: rgb(190, 190, 190);
+            }
+
+            .user_moves {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-around;
+                width: 100%;
+                position: absolute;
+                bottom: 20px;
+                align-items: center;
+                font-size: 16px;
+                gap: 100px;
+
+                a {
+                    color: #111b31;
+                    text-decoration: underline;
+                    transition: all 0.1s;
+                }
+
+                a:hover {
+                    opacity: 0.7;
+                }
+            }
+        }
+    </style>
+</head>
+
+<body>
+    {% include 'basic/header.html' %}
+
+    <main>
+        <div class="wrapper">
+            <section>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {{form.as_p}}
+
+                    {% if form.errors %}
+                    <div class="errors" style="color: red;">{{form.errors}}</div>
+                    {% endif %}
+
+                    <button type="submit">
+                        Зарегистрироваться
+                    </button>
+                    <div class="user_moves">
+                        <p>Уже есть аккаунт?</p>
+                        <a href="{% url 'login' %}">Авторизация</a>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    {% include 'basic/footer.html' %}
+</body>
+
+</html>

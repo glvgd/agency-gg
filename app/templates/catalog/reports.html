@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+{% include 'basic/header.html' %}
+<body>
+    <div class="wrapper">
+        <section class="reports-section">
+            <h1>Отчеты</h1>
+            
+            <div class="report-block">
+                <h2>Отчет для налоговых органов</h2>
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Год</th>
+                            <th>Месяц</th>
+                            <th>Количество договоров</th>
+                            <th>Общая сумма</th>
+                            <th>Сумма налога</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for report in tax_report %}
+                        <tr>
+                            <td>{{report.contract_date__year}}</td>
+                            <td>{{report.contract_date__month}}</td>
+                            <td>{{report.contracts_count}}</td>
+                            <td>{{report.total_amount}} ₽</td>
+                            <td>{{report.total_tax}} ₽</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5">Нет данных для отчета</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="report-block">
+                <h2>Отчет для государственной статистики</h2>
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Тип недвижимости</th>
+                            <th>Статус</th>
+                            <th>Количество</th>
+                            <th>Средняя цена</th>
+                            <th>Общая площадь</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for report in stats_report %}
+                        <tr>
+                            <td>{{report.get_property_type_display}}</td>
+                            <td>{{report.get_status_display}}</td>
+                            <td>{{report.count}}</td>
+                            <td>{{report.avg_price|floatformat:2}} ₽</td>
+                            <td>{{report.total_area}} м²</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5">Нет данных для отчета</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+    <link rel="stylesheet" href="{% static '/css/style.css' %}">
+    <style>
+        #price-value{
+            font-family: MontserratBold;
+        }
+    </style>
+</head>
+{% include 'basic/header.html' %}
+
+<body>
+    <div class="wrapper">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Агентство недвижимости</h1>
+                <p>Покупка, продажа, аренда и управление недвижимостью</p>
+                <a href="{% url 'property_list' %}" class="btn">Смотреть объекты</a>
+            </div>
+        </section>
+
+        <section class="featured-properties">
+            <div class="properties-list">
+                <h2>Рекомендуемые объекты</h2>
+                <div class="properties-grid">
+                    {% for property in properties %}
+                    <div class="property-card">
+                        <div class="property-image">
+                            <img src="{{property.image.url}}" alt="{{property.title}}">
+                            <span class="property-status">{{property.get_status_display}}</span>
+                        </div>
+                        <div class="property-info">
+                            <h3>{{property.title}}</h3>
+                            <p class="property-address">{{property.address}}</p>
+                            <p class="property-price"> <span id="price-value">{{property.price}}</span> ₽</p>
+                            <div class="property-details">
+                                <span>{{property.rooms}} комн.</span>
+                                <span>{{property.area}} м²</span>
+                            </div>
+                            <a href="{% url 'property_detail' property.id %}" class="btn-small">Подробнее</a>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <p class="empty_list">Нет доступных объектов</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <section class="posts">
+            <h2>Последние новости</h2>
+            <div class="news-grid">
+                {% for post in posts %}
+                <div class="news-card">               
+                    {% if user.is_staff %}
+                        <a href="{% url 'post_del' post.id %}" class="post_del">X</a>
+                    {% endif %}
+                    <div class="news-image">
+                        <img src="{{post.image.url}}" alt="{{post.title}}">
+                    </div>
+                    <div class="news-content">
+                        <h3>{{post.title}}</h3>
+                        <p>{{post.text}}</p>
+                        <a href="{% url 'post_detail' post.id %}">Подробнее -></a>
+                        <small>{{post.date}}</small>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+    {% include 'basic/footer.html' %}
+</body>
+
+<script>
+    let el = document.getElementById('price-value')
+    let filtered_el = parseFloat(el.innerText)
+    el.innerText = filtered_el.toLocaleString('de-DE')
+</script>
+</html>

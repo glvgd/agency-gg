@@ -1,0 +1,278 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{title}}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <style>
+      .tax-info {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 15px 20px;
+        border-radius: 10px;
+        margin: 20px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .tax-label {
+        font-size: 1.1em;
+        font-weight: 500;
+      }
+
+      .tax-amount {
+        font-size: 1.3em;
+        font-weight: bold;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 8px 15px;
+        border-radius: 5px;
+      }
+
+      .tax-note {
+        font-size: 0.9em;
+        margin-top: 5px;
+        opacity: 0.9;
+      }
+
+      /* блок с информацией о владельце */
+
+      .owner-info-compact {
+        background: #f0f8ff;
+        padding: 15px;
+        border-radius: 8px;
+        margin: 15px 0;
+        border-left: 4px solid #4caf50;
+      }
+      .owner-info-compact h4 {
+        margin: 0 0 10px 0;
+        color: #333;
+        font-size: 1.1em;
+      }
+      .owner-details-compact {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        align-items: center;
+      }
+      .owner-detail-item {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .owner-detail-item .label {
+        font-weight: bold;
+        color: #666;
+        font-size: 0.9em;
+      }
+      .owner-detail-item .value {
+        color: #333;
+      }
+      .owner-type-badge {
+        padding: 3px 8px;
+        border-radius: 12px;
+        font-size: 0.85em;
+        font-weight: normal;
+      }
+      .owner-type-badge.individual {
+        background: #e3f2fd;
+        color: #0d47a1;
+      }
+      .owner-type-badge.legal {
+        background: #fff3e0;
+        color: #bf360c;
+      }
+      #price-value {
+        font-family: MontserratBold;
+      }
+    </style>
+  </head>
+  {% include 'basic/header.html' %}
+
+  <body>
+    <div class="wrapper">
+      <section class="property-detail">
+        <div class="property-gallery">
+          <img
+            src="{{property.image.url}}"
+            alt="{{property.title}}"
+            class="main-image"
+          />
+        </div>
+
+        <div class="property-info">
+          <h1>{{property.title}}</h1>
+          <p class="property-address">
+            <strong>Адрес:</strong> {{property.address}}
+          </p>
+          <p class="property-price">
+            <strong>Цена:</strong>
+            <span id="price-value">{{property.price}}</span> ₽
+          </p>
+
+          {% if user.is_staff or user.is_superuser %}
+          <div class="tax-info">
+            <div>
+              <span class="tax-label">Налог 13% от стоимости:</span>
+              <div class="tax-note">Для налоговой отчетности</div>
+            </div>
+            <span class="tax-amount" id="tax-amount">0 ₽</span>
+          </div>
+
+          <script>
+            const priceEl = document.getElementById("price-value");
+            if (priceEl) {
+              const price = parseFloat(priceEl.innerText.replace(/\s/g, ""));
+              if (!isNaN(price)) {
+                const tax = price * 0.13;
+                document.getElementById("tax-amount").innerText =
+                  tax.toLocaleString("de-DE") + " ₽";
+              }
+            }
+          </script>
+  
+          {% endif %}
+          <div class="owner-info-compact">
+            <h4>👤 Собственник</h4>
+            <div class="owner-details-compact">
+              <div class="owner-detail-item">
+                <span class="label">Имя:</span>
+                <span class="value">{{property.owner.name}}</span>
+              </div>
+              <div class="owner-detail-item">
+                <span class="label">Тел.:</span>
+                <span class="value">{{property.owner.phone}}</span>
+              </div>
+              <div class="owner-detail-item">
+                <span class="label">Тип:</span>
+                <span
+                  class="owner-type-badge {% if property.owner.owner_type == 'individual' %}individual {% elif property.owner.owner_type == 'legal' %}legal {% endif %}"
+                >
+                  {{property.owner.get_owner_type_display}}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="property-specs">
+            <div class="spec-item">
+              <span class="spec-label">Тип:</span>
+              <span class="spec-value"
+                >{{property.get_property_type_display}}</span
+              >
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Площадь:</span>
+              <span class="spec-value">{{property.area}} м²</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Комнат:</span>
+              <span class="spec-value">{{property.rooms}}</span>
+            </div>
+            {% if property.floor %}
+            <div class="spec-item">
+              <span class="spec-label">Этаж:</span>
+              <span class="spec-value"
+                >{{property.floor}}/{{property.total_floors}}</span
+              >
+            </div>
+            {% endif %}
+            <div class="spec-item">
+              <span class="spec-label">Статус:</span>
+              <span class="spec-value status-{{property.status}}"
+                >{{property.get_status_display}}</span
+              >
+            </div>
+          </div>
+
+          <div class="property-description">
+            <h3>Описание</h3>
+            <p>{{property.description}}</p>
+          </div>
+
+          <div class="property-actions">
+            {%if user.is_authenticated%}
+            <button
+              onclick="
+                document.getElementById('viewing-form').style.display = 'block'
+              "
+              class="btn"
+            >
+              Записаться на осмотр
+            </button>
+            {%if user.is_staff or user.is_superuser%}
+            <a
+              href="{% url 'add_inspection' property.id %}"
+              class="btn btn-secondary"
+            >
+              Добавить инспекцию
+            </a>
+            {% endif %} {% endif %}
+          </div>
+
+          <!-- Форма записи на осмотр -->
+          {%if user.is_authenticated%}
+          <div id="viewing-form" style="display: none" class="modal">
+            <div class="modal-content">
+              ƒ
+              <span
+                class="close"
+                onclick="
+                  document.getElementById('viewing-form').style.display = 'none'
+                "
+                >&times;</span
+              >
+              <h3>Запись на осмотр</h3>
+              <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="schedule_viewing" value="1" />
+                {{viewing_form.as_p}}
+                <button type="submit" class="btn">Отправить заявку</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        {%endif%} {% if inspections %}
+        <div class="inspections-history">
+          <h3>История инспекций</h3>
+          {% for inspection in inspections %}
+          <div class="inspection-item">
+            <p><strong>Дата:</strong> {{inspection.inspection_date}}</p>
+            <p><strong>Инспектор:</strong> {{inspection.inspector}}</p>
+            <p><strong>Состояние:</strong> {{inspection.condition}}</p>
+            <p>
+              <strong>Оценочная стоимость:</strong>
+              {{inspection.estimated_price}} ₽
+            </p>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </section>
+    </div>
+
+    <script>
+      var modal = document.getElementById("viewing-form");
+      var span = document.getElementsByClassName("close")[0];
+
+      const priceElement = document.getElementById("price-value");
+      const price = parseFloat(priceElement.innerText);
+
+      if (!isNaN(price)) {
+        priceElement.innerText = price.toLocaleString("de-DE");
+      }
+      span.onclick = function () {
+        modal.style.display = "none";
+      };
+
+      window.onclick = function (event) {
+        if (event.target == modal) {
+          modal.style.display = "none";
+        }
+      };
+    </script>
+  </body>
+</html>
