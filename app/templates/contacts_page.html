@@ -1,0 +1,287 @@
+<!doctype html>
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  <style>
+    .contacts-page {
+      padding: 50px 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .page-title {
+      font-size: 36px;
+      margin-bottom: 40px;
+      text-align: center;
+      color: #333;
+    }
+
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      margin-bottom: 50px;
+    }
+
+    .contact-info h2,
+    .contact-form h2 {
+      font-size: 24px;
+      margin-bottom: 30px;
+      color: #444;
+    }
+
+    .contact-item {
+      margin-bottom: 25px;
+    }
+
+    .contact-item h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    .contact-item p,
+    .contact-item a {
+      font-size: 16px;
+      color: #666;
+      text-decoration: none;
+      line-height: 1.5;
+    }
+
+    .contact-item a:hover {
+      color: #007bff;
+    }
+
+    .contact-social {
+      margin-top: 30px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 30px;
+      margin-top: 15px;
+    }
+
+    .social-link {
+      scale: 1;
+      padding: 8px 15px;
+      border-radius: 5px;
+      color: #333;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .social-link:hover {
+      scale: 1.15;
+      transform: translateY(-5px);
+    }
+
+    .contact-form {
+      background-color: #f9f9f9;
+      padding: 30px;
+      border-radius: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+      color: #555;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+      box-sizing: border-box;
+      transition: border-color 0.3s;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      font-family: Arial, sans-serif;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #007bff;
+      box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.3s;
+      width: 100%;
+    }
+
+    .btn:hover {
+      background-color: #0056b3;
+    }
+
+    .contact-map {
+      margin-top: 50px;
+    }
+
+    .contact-map h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #444;
+    }
+
+    .map-container {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .map-container iframe {
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .contacts-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .page-title {
+        font-size: 28px;
+      }
+
+      .contact-info h2,
+      .contact-form h2 {
+        font-size: 22px;
+      }
+
+      .social-links {
+        flex-wrap: wrap;
+      }
+    }
+
+    .hint{
+      opacity: 0.5;
+    }
+  </style>
+</head>
+{% include 'basic/header.html' %}
+
+<body>
+  <div class="wrapper">
+    <section class="contacts-page">
+      <div class="container">
+        <h1 class="page-title">Контакты</h1>
+
+        <div class="contacts-grid">
+          <!-- Контактная информация -->
+          <div class="contact-info">
+            <h2>Свяжитесь с нами</h2>
+
+            <div class="contact-item">
+              <h3>Телефон:</h3>
+              <p><a href="tel:+74951234567">+7 (495) 123-45-67</a></p>
+            </div>
+
+            <div class="contact-item">
+              <h3>Email:</h3>
+              <p>
+                <a href="mailto:info@realestate.ru">info@realestate.ru</a>
+              </p>
+            </div>
+
+            <div class="contact-item">
+              <h3>Адрес офиса:</h3>
+              <p>г. Ижевск, ул. Широкий переулок, д. 277, офис 45</p>
+            </div>
+
+            <div class="contact-item">
+              <h3>Режим работы:</h3>
+              <p>Пн-Пт: 9:00 - 20:00</p>
+              <p>Сб-Вс: 10:00 - 18:00</p>
+            </div>
+
+            <div class="contact-social">
+              <h3>Наши социальные сети:</h3>
+              <div class="social-links">
+                <a href="#" class="social-link"><img src="{% static 'images/icons/tg.png' %}" alt=""></a>
+                <a href="#" class="social-link"><img src="{% static 'images/icons/vk.png' %}" alt=""></a>
+                <a href="#" class="social-link"><img src="{% static 'images/icons/wa.png' %}" alt=""></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Форма обратной связи -->
+          <div class="contact-form">
+            <h2>Напишите нам</h2>
+            <form method="post">
+              {% csrf_token %}
+              <div class="form-group">
+                <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+                {{ form.name }}
+              </div>
+
+              <div class="form-group">
+                <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+                {{ form.email }}
+              </div>
+
+              <div class="form-group">
+                <label for="{{ form.phone.id_for_label }}">{{ form.phone.label }}</label>
+                {{ form.phone }}
+                {% if form.phone.errors %}
+                <div class="error">{{ form.phone.errors }}</div>
+                {% endif %}
+                <small class="hint">Формат: +7 XXX XXX-XX-XX</small>
+              </div>
+
+              <div class="form-group">
+                <label for="{{ form.text.id_for_label }}">{{ form.text.label }}</label>
+                {{ form.text }}
+              </div>
+
+              <button type="submit" class="btn">Отправить сообщение</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Карта -->
+        <div class="contact-map">
+          <h2>Как нас найти</h2>
+          <div class="map-container">
+            <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A50ee6cdf8016a76328595e0ef17307b1ca545ffd19f2f4e123e717f96338d572&amp;source=constructor" width="1000px" height="300px" frameborder='0'></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  {% include 'basic/footer.html' %}
+</body>
+
+</html>

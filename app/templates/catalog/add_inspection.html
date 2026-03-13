@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <style>
+        @font-face {
+            font-family: MontserratThin;
+            src: url('../fonts/Montserrat/Montserrat-Thin.ttf');
+        }
+        @font-face {
+            font-family: MontserratSemiBold;
+            src: url('../fonts/Montserrat/Montserrat-SemiBold.ttf');
+        }
+        @font-face {
+            font-family: MontserratMedium;
+            src: url('../fonts/Montserrat/Montserrat-Medium.ttf');
+        }
+        @font-face {
+            font-family: MontserratLight;
+            src: url('../fonts/Montserrat/Montserrat-Light.ttf');
+        }
+        @font-face {
+            font-family: MontserratBold;
+            src: url('../fonts/Montserrat/Montserrat-Bold.ttf');
+        }
+
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: MontserratMedium;
+        }
+
+        body{
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #f5f5f5;
+        }
+
+        a{
+            text-decoration: none;
+        }
+
+        ol{
+            list-style-type: none;
+        }
+
+        header{
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            height: 150px;
+            z-index: 2;
+            align-items: center;
+            background-color: #1A2B4C;
+
+            a{
+                color: white;
+            }
+        }
+
+        .header_wrapper{
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-around;
+            width: 100%;
+        }
+
+        .logotype-view{
+            .logo{
+                width: 100px;
+                height: 100px;
+                img{
+                    width: 100px;
+                    transition: all 0.1s;
+                }
+            }
+
+            .logo:hover{
+                img{
+                    transform: translateY(-5px);
+                }
+            }
+        }
+
+        .header_items{
+            ol{
+                display: flex;
+                flex-direction: row;
+                gap: 30px;
+
+                li{
+                    a{
+                        transition: all 0.1s;
+                    }
+                    a:hover{
+                        opacity: 0.7;
+                    }
+                }
+            }
+        }
+
+        .wrapper{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            max-width: 80%;
+            width: 100%;
+            margin: 0 auto;
+            padding: 50px 0;
+            height: 100%;
+            flex: 1 0 auto;
+        }
+
+        /* Форма добавления инспекции */
+        .form-section {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(26, 43, 76, 0.1);
+        }
+
+        .form-section h1 {
+            font-family: MontserratBold;
+            color: #1A2B4C;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2em;
+        }
+
+        .property-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #1A2B4C;
+        }
+
+        .property-info h3 {
+            font-family: MontserratSemiBold;
+            color: #1A2B4C;
+            margin-bottom: 10px;
+        }
+
+        .property-info p {
+            font-family: MontserratLight;
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .property-info strong {
+            font-family: MontserratSemiBold;
+            color: #1A2B4C;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-family: MontserratSemiBold;
+            color: #1A2B4C;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #1a2b4c3e;
+            border-radius: 5px;
+            font-family: MontserratLight;
+            transition: border-color 0.3s;
+            font-size: 15px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1A2B4C;
+            box-shadow: 0 0 0 2px rgba(26, 43, 76, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+            font-family: MontserratLight;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background: #1A2B4C;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-family: MontserratSemiBold;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: #2c3e50;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 43, 76, 0.2);
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            margin-top: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .form-actions .btn {
+            width: auto;
+            flex: 1;
+        }
+
+        /* Хелперы */
+        .help-text {
+            font-size: 13px;
+            color: #666;
+            margin-top: 5px;
+            font-family: MontserratLight;
+        }
+
+        .required-field label::after {
+            content: " *";
+            color: #e74c3c;
+            font-family: MontserratBold;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .wrapper {
+                max-width: 95%;
+            }
+
+            .form-section {
+                padding: 20px;
+            }
+
+            .form-section h1 {
+                font-size: 1.5em;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .header_items ol {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+
+        /* Стили для числовых полей */
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* Стили для даты */
+        input[type="datetime-local"] {
+            padding: 11px;
+        }
+
+        /* Сообщения */
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 12px 20px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            font-family: MontserratLight;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    {% include 'basic/header.html' %}
+
+    <div class="wrapper">
+        <section class="form-section">
+            <h1>Добавить инспекцию объекта</h1>
+
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="message {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Информация об объекте -->
+            <div class="property-info">
+                <h3>{{ property.title }}</h3>
+                <p><strong>Адрес:</strong> {{ property.address }}</p>
+                <p><strong>Тип:</strong> {{ property.get_property_type_display }}</p>
+                <p><strong>Текущий статус:</strong> {{ property.get_status_display }}</p>
+                <p><strong>Площадь:</strong> {{ property.area }} м²</p>
+                <p><strong>Комнат:</strong> {{ property.rooms }}</p>
+                <p><strong>Цена:</strong> {{ property.price }} ₽</p>
+            </div>
+
+            <form method="post" enctype="multipart/form-data" class="property-form">
+                {% csrf_token %}
+
+                {% for field in form %}
+                <div class="form-group {% if field.field.required %}required-field{% endif %}">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% if field.help_text %}
+                    <div class="help-text">{{ field.help_text }}</div>
+                    {% endif %}
+                    {% if field.errors %}
+                    <div class="error">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+
+                <div class="form-actions">
+                    <button type="submit" class="btn">Сохранить инспекцию</button>
+                    <a href="{% url 'property_detail' property.id %}" class="btn btn-secondary">Отмена</a>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    {% include 'basic/footer.html' %}
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/about_page_styles.css' %}">
+    <title>{{title}}</title>
+</head>
+{% include 'basic/header.html' %}
+
+<body>
+    <div class="wrapper_about-page">
+        <section>
+            <div class="detailed-information">
+                <h1>Надежность, проверенная временем</h1>
+                <p>
+                    Компания <strong>«название»</strong> более 15 лет помогает людям решать жилищные вопросы. За
+                    это время мы провели более 2 000 успешных сделок и помогли тысячам семей найти
+                    дом своей мечты.
+                    <br>
+                    Наш главный принцип — <strong>честность и прозрачность</strong>. Мы не работаем «вслепую»:
+                    наши юристы тщательно проверяют каждый объект, а специалисты по ипотеке помогают
+                    получить одобрение на самых выгодных условиях.
+                </p>
+            </div>
+            <div class="choice">
+                <h1>Почему выбирают нас:</h1>
+                <div class="icons_container">
+                    <div class="icon">
+                        <img src="{% static 'images/icons/icon1.png' %}" alt="">
+                        <p>Гарантия чистоты сделки:</p>
+                        <span>Мы страхуем риски наших клиентов.</span>
+                    </div>
+                    <div class="icon">
+                        <img src="{% static 'images/icons/icon2.png' %}" alt="">
+                        <p>Экспертиза рынка:</p>
+                        <span>Мы знаем реальную стоимость квартир и домов в каждом районе города.</span>
+                    </div>
+                    <div class="icon">
+                        <img src="{% static 'images/icons/icon3.png' %}" alt="">
+                        <p>Индивидуальный подход:</p>
+                        <span>Мы слушаем и слышим, что именно вы ищете.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="members">
+                <h1>Наша команда</h1>
+                <div class="members_container">
+                    {% for member in members %}
+                    <div class="member_team">
+                        <img src="{{member.avatar.url}}" alt="">
+                        <div class="text">
+                            <h2>{{member.name}}</h2>
+                            <strong>{{member.pos}}</strong>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+</body>
+<!-- {% include 'basic/footer.html' %} -->
+
+</html>

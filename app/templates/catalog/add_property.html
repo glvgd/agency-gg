@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+{% include 'basic/header.html' %}
+<body>
+    <div class="wrapper">
+        <section class="form-section">
+            <h1>Добавить объект недвижимости</h1>
+            
+            <form method="post" enctype="multipart/form-data" class="property-form">
+                {% csrf_token %}
+                
+                {% for field in form %}
+                <div class="form-group">
+                    {{field.label_tag}}
+                    {{field}}
+                    {% if field.errors %}
+                    <div class="error">{{field.errors}}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                
+                <button type="submit" class="btn">Сохранить</button>
+            </form>
+        </section>
+    </div>
+</body>
+
+</html>

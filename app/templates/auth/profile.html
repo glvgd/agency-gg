@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/profile_view.css' %}">
+    <title>{{title}}</title>
+    <style>
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 40px;
+
+            .edit_user {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 10px;
+                font-family: MontserratSemiBold;
+                width: 300px;
+                height: 40px;
+                background-color: #1A2B4C;
+                color: white;
+                transition: all 0.2s;
+            }
+
+            .edit_user:hover {
+                transform: translateY(-5px);
+                opacity: 0.9;
+            }
+
+            .logout {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 10px;
+                font-family: MontserratSemiBold;
+                width: 150px;
+                height: 40px;
+                background-color: #1A2B4C;
+                color: white;
+                transition: all 0.2s;
+            }
+
+            .logout:hover {
+                transform: translateY(-5px);
+                opacity: 0.9;
+            }
+        }
+
+        .avatar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #1a2b4cc5;
+            border-radius: 5px;
+            width: 300px;
+            height: 300px;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 20px;
+            }
+        }
+
+        .profile_user_view {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 100px;
+        }
+
+        .message {
+            display: flex;
+            flex-direction: column;
+            align-items: left;
+            justify-content: center;
+            padding: 30px 15px;
+            position: relative;
+            width: 800px;
+            border: 2px solid #1a2b4c4c;
+            border-radius: 10px;
+            gap: 20px;
+            transition: all 0.2s;
+
+            span{
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                gap: 10px;
+            }
+            
+        }
+
+        .message:hover{
+            border-color: #1a2b4c;
+        }
+
+        .delete_message{
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            color: black;
+            font-size: 18px;
+            font-family: MontserratBold;
+            transition: all 0.1s;
+        }
+
+        .delete_message:hover{
+            opacity: 0.6;
+            scale: 1.2;
+        }
+
+        .staff_view{
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        .date{
+            position: absolute;
+            right: 10px;
+            bottom: 5px;
+            font-size: 12px;
+            opacity: 0.6;
+        }
+
+        .messages_list{
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+    </style>
+</head>
+
+<body>
+    {% include 'basic/header.html' %}
+
+    <main>
+        <div class="wrapper">
+            <div class="profile_user_view">
+                {% if user.avatar %}
+                <div class="avatar">
+                    <img src="{{user.avatar.url}}" alt="">
+                </div>
+                {% else %}
+                <div class="avatar">
+                    Нет аватара
+                </div>
+                {% endif %}
+
+
+                <div class="user-info">
+                    <span>
+                        Имя пользователя:
+                        <strong>{{user.username}}</strong>
+                    </span>
+                    <span>
+                        Электронная почта:
+                        <strong>{{user.email}}</strong>
+                    </span>
+                    <a class="edit_user" href="{% url 'edit_profile' %}">Редактировать профиль</a>
+                    <a class="logout" href="{% url 'logout' %}">Выйти</a>
+                </div>
+            </div>
+
+            {% if user.is_staff %}
+            <div class="staff_view">
+                <h1>Обращения пользователей</h1>
+                <div class="messages_list">
+                    {% for message in feedback %}
+                    <div class="message">
+                        <a href="{% url 'message_del' message.id %}" class="delete_message">X</a>
+                        <span>
+                            <label>Имя пользователя: </label>
+                            <p>{{message.name}}</p>
+                        </span>
+                        <span>
+                            <label>Электронная почта:</label>
+                            <p>{{message.email}}</p>
+                        </span>
+                        <span>
+                            <label>Номер телефона:</label>
+                            <p>{{message.phone}}</p>
+                        </span>
+                        <span>
+                            <label>Обращение:</label>
+                            <p>{{message.text}}</p>
+                        </span>
+                        <span class="date">
+                            {{message.created_at|date:"d.m.Y"}}
+                        </span>
+                    </div>
+
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+        </div>
+    </main>
+</body>
+
+</html>

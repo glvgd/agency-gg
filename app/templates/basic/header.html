@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="zxx">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        .item_logout{
+            width: 100px;
+            img{
+                width: 20px;
+                filter: invert(0.95);
+            }
+        }
+    </style>
+</head>
+<header>
+    <div class="header_wrapper">
+        <div class="logotype-view">
+            <div class="logo">
+                <a href="{% url 'index' %}"><img src="{% static 'images/logo.png' %}" alt="logotype"></a>
+            </div>
+        </div>
+        <div class="header_items">
+            <ol class="items">
+                <li class="item"><a href="{% url 'index' %}">Главная страница</a></li>
+                <li class="item"><a href="{% url 'property_list' %}">Каталог недвижимости</a></li>
+                <li class="item"><a href="{% url 'about_us' %}">О нас</a></li>
+                <li class="item"><a href="{% url 'contacts'%}">Контакты</a></li>
+                
+                {% if user.is_authenticated %}
+                    <li class="item"><a href="{% url 'profile' %}">Личный кабинет</a></li>
+                    <li class="item_logout"><a href="{% url 'logout' %}">
+                        <img src="{% static 'images/icons/logout.png' %}" alt="logout">
+                    </a></li>
+                {% else %}
+                    <li class="item"><a href="{% url 'login' %}">Авторизация</a></li>
+                {% endif %}
+            </ol>
+        </div>
+    </div>
+</header>
+</html>

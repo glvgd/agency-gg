@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        #property_price{
+            font-family: MontserratBold;
+        }
+    </style>
+</head>
+{% include 'basic/header.html' %}
+<body>
+    <div class="wrapper">
+        <section class="catalog-header">
+            <h1>Каталог недвижимости</h1>
+            
+            <form method="get" class="filter-form">
+                <div class="filter-grid">
+                    <select name="type">
+                        <option value="">Все типы</option>
+                        {% for type_key, type_value in property_types %}
+                        <option value="{{type_key}}" {% if request.GET.type == type_key %}selected{% endif %}>
+                            {{type_value}}
+                        </option>
+                        {% endfor %}
+                    </select>
+                    
+                    <select name="rooms">
+                        <option value="">Все комнаты</option>
+                        <option value="1" {% if request.GET.rooms == '1' %}selected{% endif %}>1 комната</option>
+                        <option value="2" {% if request.GET.rooms == '2' %}selected{% endif %}>2 комнаты</option>
+                        <option value="3" {% if request.GET.rooms == '3' %}selected{% endif %}>3 комнаты</option>
+                        <option value="4" {% if request.GET.rooms == '4' %}selected{% endif %}>4+ комнат</option>
+                    </select>
+                    
+                    <input type="number" name="min_price" placeholder="Мин. цена" value="{{request.GET.min_price}}">
+                    <input type="number" name="max_price" placeholder="Макс. цена" value="{{request.GET.max_price}}">
+                    
+                    <button type="submit" class="btn">Применить фильтр</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="properties-grid">
+            {% for property in properties %}
+            <div class="property-card">
+                <div class="property-image">
+                    <img src="{{property.image.url}}" alt="{{property.title}}">
+                    <span class="property-status">{{property.get_status_display}}</span>
+                </div>
+                <div class="property-info">
+                    <h3>{{property.title}}</h3>
+                    <p class="property-address">{{property.address}}</p>
+                    <p class="property-price"><span id='property_price'>{{property.price}}</span> ₽</p>
+                    <div class="property-details">
+                        <span>Тип: {{property.get_property_type_display}}</span>
+                        <span>{{property.rooms}} комн.</span>
+                        <span>{{property.area}} м²</span>
+                    </div>
+                    <a href="{% url 'property_detail' property.id %}" class="btn-small">Подробнее</a>
+                </div>
+            </div>
+            {% empty %}
+            <p class="no-results">Объекты не найдены</p>
+            {% endfor %}
+        </section>
+    </div>
+    {% include 'basic/footer.html' %}
+</body>
+<script>
+    const PriceEl = document.getElementById('property_price');
+    const ParseEl = parseFloat(PriceEl.innerText);
+    if (!isNaN(ParseEl)) {
+            PriceEl.innerText = ParseEl.toLocaleString('de-DE');
+        }
+</script>
+</html>
